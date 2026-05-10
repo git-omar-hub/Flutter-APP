@@ -1,0 +1,18 @@
+-keep class com.google.mediapipe.** { *; }
+-dontwarn com.google.mediapipe.**
+-keep class com.google.common.** { *; }
+-dontwarn com.google.common.**
+-keep class org.tensorflow.lite.** { *; }
+-dontwarn org.tensorflow.lite.**
+-keep class com.google.flatbuffers.** { *; }
+-dontwarn com.google.flatbuffers.**
+-keepclasseswithmembernames class * { native <methods>; }
+-keep class com.example.sign_language.** { *; }
+-keep class io.flutter.** { *; }
+-dontwarn io.flutter.**
+-keep class kotlinx.coroutines.** { *; }
+-dontwarn kotlinx.coroutines.**
+-dontwarn javax.lang.model.**
+-dontwarn autovalue.shaded.**
+-dontwarn com.google.auto.value.**
+-ignorewarnings
