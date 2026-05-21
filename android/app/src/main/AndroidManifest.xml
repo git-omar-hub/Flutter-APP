@@ -3,7 +3,6 @@
     <uses-feature android:name="android.hardware.camera" android:required="false" />
     <uses-feature android:name="android.hardware.camera.front" android:required="false" />
     <application
-        android:name=".MyApplication"
         android:label="sign_language"
         android:icon="@mipmap/ic_launcher">
         <activity

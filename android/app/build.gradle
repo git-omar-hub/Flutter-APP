@@ -2,10 +2,6 @@ plugins {
     id "com.android.application"
     id "kotlin-android"
     id "dev.flutter.flutter-gradle-plugin"
-    id 'com.android.application' version '7.3.0' apply false
-    id 'com.android.library' version '7.3.0' apply false
-    id 'org.jetbrains.kotlin.android' version '1.7.10' apply false
-    id 'de.undercouch.download' version '4.1.2' apply false
 }
 
 android {
@@ -31,12 +27,14 @@ android {
         release {
             minifyEnabled   true
             shrinkResources true
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            signingConfig signingConfigs.debug
+            proguardFiles   getDefaultProguardFile('proguard-android-optimize.txt'),
+                            'proguard-rules.pro'
+            signingConfig   signingConfigs.debug
         }
         debug { minifyEnabled false }
     }
 
+    // .tflite and .task must NOT be compressed — TFLite mmaps them
     aaptOptions {
         noCompress "tflite"
         noCompress "task"
@@ -44,34 +42,26 @@ android {
 
     packagingOptions {
         jniLibs { useLegacyPackaging true }
-        pickFirst '**/*.so'
-        exclude 'META-INF/LICENSE.md'
-        exclude 'META-INF/LICENSE-notice.md'
-        exclude 'META-INF/DEPENDENCIES'
-        exclude 'META-INF/maven/**'
-        exclude 'META-INF/*.kotlin_module'
+        pickFirst "**/*.so"
+        exclude "META-INF/LICENSE.md"
+        exclude "META-INF/LICENSE-notice.md"
+        exclude "META-INF/DEPENDENCIES"
+        exclude "META-INF/maven/**"
+        exclude "META-INF/*.kotlin_module"
     }
 }
 
 flutter { source "../.." }
 
 dependencies {
-    // 1. MediaPipe Tasks (المحرك الأساسي)
-    implementation 'com.google.mediapipe:tasks-vision:0.10.14'
+    // TFLite runtime
+    implementation "org.tensorflow:tensorflow-lite:2.14.0"
+    implementation "org.tensorflow:tensorflow-lite-support:0.4.4"
 
-    // 2. TFLite (عشان موديل cnn8grps_rad1 الخاص بيك)
-    implementation 'org.tensorflow:tensorflow-lite:2.14.0'
-    implementation 'org.tensorflow:tensorflow-lite-support:0.4.4'
+    // select-tf-ops: auto-registers ReadVariable/VarHandle/AssignVariable ops
+    // TensorFlowLite.init() activates these — no FlexDelegate instance needed
+    implementation "org.tensorflow:tensorflow-lite-select-tf-ops:2.14.0"
 
-    // 3. Coroutines (عشان الربط بين MainActivity والـ Service)
-    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'
-    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3'
-
-    // 4. الحل لمشكلة javax.annotation اللي ظهرت مؤخراً
-    compileOnly 'glassfish.main.external:javax.annotation-repackaged:3.1.1'
-    implementation 'androidx.annotation:annotation:1.7.0'
-
-    // 5. مكتبات أندرويد الأساسية (بيتم إضافتها تلقائياً في فلاتر غالباً)
-    implementation 'androidx.core:core-ktx:1.8.0'
-    implementation 'androidx.appcompat:appcompat:1.5.1'
+    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3"
+    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3"
 }
